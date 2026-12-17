@@ -6,7 +6,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/NEKOparapa/AiNiee/releases/download/Beta/AiNiee-Beta-Windows-Portable.zip",
-      "hash": "69b9f70850148473333241e16671dd28221ea2140a6ee794c817dd860b854f91"
+      "hash": "428422544a3bdb93b317ba36de5c57d6d9911d8b3a7cd7abccf1c01f7d2e1dba"
     }
   },
   "extract_dir": "AiNiee",
