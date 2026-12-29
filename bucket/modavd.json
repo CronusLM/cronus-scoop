@@ -37,8 +37,12 @@
         "logs",
         "app-icons",
         "downloads",
-        "shader-cache"
+        "shader-cache",
+        "runtime-tmp"
     ],
+    "env_set": {
+        "ANDROID_TMP": "$persist_dir\\runtime-tmp"
+    },
     "pre_uninstall": [
         "if (Test-Path -LiteralPath \"$dir\\mas-avd.json\") { New-Item -ItemType Directory -Force -Path $persist_dir | Out-Null; Copy-Item -LiteralPath \"$dir\\mas-avd.json\" -Destination \"$persist_dir\\mas-avd.json\" -Force }"
     ],
@@ -48,6 +52,7 @@
     "notes": [
         "先退出 ModAVD 和所有实例，再用 'scoop update modavd' 升级；应用内更新不会同步 Scoop 的版本记录。",
         "首次使用需开启 Windows 虚拟机监控程序平台；安装路径不能含中文。",
+        "已设置 ANDROID_TMP 指向 persist 目录：模拟器拒绝穿越 Scoop 的 current junction，临时目录须放在真实路径下。",
         "普通卸载保留实例和组件；'scoop uninstall modavd --purge' 会删除全部持久化数据。"
     ],
     "checkver": {
