@@ -1,12 +1,12 @@
 {
-    "version": "0.61.2",
+    "version": "0.62.0",
     "description": "开源的 Android 17 模拟器，包含管理器、命令行工具和两款社区界面（Beta）",
     "homepage": "https://github.com/ModAVD/ModAVD",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ModAVD/ModAVD/releases/download/v0.61.2/ModAVD-0.61.2-win-x64-full.zip",
-            "hash": "dc0b971072f4931ba59c3d6b3428f9c507fafaed474f3ce2362335ac0c277f18"
+            "url": "https://github.com/ModAVD/ModAVD/releases/download/v0.62.0/ModAVD-0.62.0-win-x64-full.zip",
+            "hash": "26543145ff6b757db76c4d3de522bfaf9984552c26579582d1803c8703c4e8ec"
         }
     },
     "bin": [
