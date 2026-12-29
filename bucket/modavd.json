@@ -1,0 +1,63 @@
+{
+    "version": "0.61.2",
+    "description": "开源的 Android 17 模拟器，包含管理器、命令行工具和两款社区界面（Beta）",
+    "homepage": "https://github.com/ModAVD/ModAVD",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ModAVD/ModAVD/releases/download/v0.61.2/ModAVD-0.61.2-win-x64-full.zip",
+            "hash": "dc0b971072f4931ba59c3d6b3428f9c507fafaed474f3ce2362335ac0c277f18"
+        }
+    },
+    "bin": [
+        [
+            "tools\\modavd.exe",
+            "modavd"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "ModAVD.exe",
+            "ModAVD"
+        ],
+        [
+            "ModAVD-FlutterUI(beta).exe",
+            "ModAVD Flutter UI (Beta)"
+        ],
+        [
+            "ModAVD-NuxtUI(beta).exe",
+            "ModAVD Nuxt UI (Beta)"
+        ]
+    ],
+    "persist": [
+        "avd",
+        "sdk/platform-tools",
+        "sdk/system-images",
+        "guest-patches",
+        "logs",
+        "app-icons",
+        "downloads",
+        "shader-cache"
+    ],
+    "pre_uninstall": [
+        "if (Test-Path -LiteralPath \"$dir\\mas-avd.json\") { New-Item -ItemType Directory -Force -Path $persist_dir | Out-Null; Copy-Item -LiteralPath \"$dir\\mas-avd.json\" -Destination \"$persist_dir\\mas-avd.json\" -Force }"
+    ],
+    "post_install": [
+        "if (Test-Path -LiteralPath \"$persist_dir\\mas-avd.json\") { Copy-Item -LiteralPath \"$persist_dir\\mas-avd.json\" -Destination \"$original_dir\\mas-avd.json\" -Force }"
+    ],
+    "notes": [
+        "先退出 ModAVD 和所有实例，再用 'scoop update modavd' 升级；应用内更新不会同步 Scoop 的版本记录。",
+        "首次使用需开启 Windows 虚拟机监控程序平台；安装路径不能含中文。",
+        "普通卸载保留实例和组件；'scoop uninstall modavd --purge' 会删除全部持久化数据。"
+    ],
+    "checkver": {
+        "github": "https://github.com/ModAVD/ModAVD"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ModAVD/ModAVD/releases/download/v$version/ModAVD-$version-win-x64-full.zip"
+            }
+        }
+    }
+}
